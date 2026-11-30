@@ -1049,3 +1049,27 @@ body {
 body.memories-open .lock-card {
     display: none !important;
 }
+
+/* Tombol kembali ke halaman birthday */
+.back-btn {
+    display: block;
+    margin: 30px auto;
+    padding: 12px 25px;
+
+    background: #fff5f8;
+    color: #b45f7e;
+
+    border: 1px solid #e8a9bf;
+    border-radius: 25px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #e9a1be;
+    color: white;
+    transform: translateY(-3px);
+}

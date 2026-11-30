@@ -447,7 +447,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const nextSlideBtn = document.getElementById("nextSlideBtn");
     const birthday = document.getElementById("birthday");
     const slide3 = document.getElementById("slide3");
-
+    const backToBirthdayBtn = document.getElementById("backToBirthdayBtn");
     // Tombol menuju Slide 3
     nextSlideBtn.addEventListener("click", function () {
 
@@ -462,6 +462,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Mulai animasi
         slide3.classList.add("show");
+
+        // Kembali ke bagian paling atas
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+
+});
+
+ // Tombol kembali ke halaman birthday
+    backToBirthdayBtn.addEventListener("click", function () {
+
+        // Sembunyikan halaman memories
+        slide3.style.display = "none";
+
+        // Tampilkan halaman birthday
+        birthday.style.display = "block";
 
         // Kembali ke bagian paling atas
         window.scrollTo({
