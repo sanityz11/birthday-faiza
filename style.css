@@ -986,7 +986,7 @@ body {
 }
 
 .polaroid:hover {
-    transform: rotate(0deg) scale(-5px);
+    transform: rotate(0deg) scale(1.05px);
 }
 
 .polaroid figcaption {
@@ -1040,6 +1040,36 @@ body {
         opacity: 1;
         transform: translateY(0) rotate(-2deg);
     }
+}
+
+/* TOMBOL BACK TO BIRTHDAY */
+.back-btn {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+
+    position: relative;
+    z-index: 9999;
+
+    margin: 40px auto 20px;
+    padding: 14px 28px;
+
+    background: #fff5f8;
+    color: #b45f7e;
+
+    border: 2px solid #e8a9bf;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #e9a1be;
+    color: white;
+    transform: translateY(-3px);
 }
 
 /* =========================================
