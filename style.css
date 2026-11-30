@@ -1,0 +1,1051 @@
+/* =========================================
+   FONT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap'
+);
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    width: 100%;
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+
+    font-family: "Inter", sans-serif;
+
+    background: #dfa0b6;
+}
+
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.background {
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 15% 20%,
+            #f5c4d2 0%,
+            transparent 35%),
+
+        radial-gradient(circle at 85% 15%,
+            #f9dce5 0%,
+            transparent 32%),
+
+        radial-gradient(circle at 50% 100%,
+            #d982a0 0%,
+            transparent 50%),
+
+        linear-gradient(135deg,
+            #c87895,
+            #dfa0b6,
+            #efc0cf);
+}
+
+
+.background::before {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    left: -150px;
+    top: -150px;
+
+    border-radius: 50%;
+
+    background: #f5b8cb;
+
+    filter: blur(100px);
+
+    opacity: .7;
+}
+
+
+.background::after {
+    content: "";
+
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    right: -200px;
+    bottom: -200px;
+
+    border-radius: 50%;
+
+    background: #f8d4df;
+
+    filter: blur(110px);
+
+    opacity: .7;
+}
+
+
+/* =========================================
+   FLOWER RAIN - PIN LOCK
+========================================= */
+
+.pin-flower-rain {
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+
+.pin-rain-flower {
+    position: absolute;
+
+    top: -50px;
+
+    font-size: 18px;
+
+    opacity: .7;
+
+    animation:
+        pinFlowerFall linear forwards;
+}
+
+
+@keyframes pinFlowerFall {
+
+    0% {
+        transform:
+            translateY(-50px) rotate(0deg);
+
+        opacity: 0;
+    }
+
+
+    10% {
+        opacity: .8;
+    }
+
+
+    100% {
+        transform:
+            translateY(110vh) rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   PIN CARD
+========================================= */
+
+.lock-card {
+    position: absolute;
+
+    width: 295px;
+    min-height: 500px;
+
+    left: 50%;
+    top: 50%;
+
+    z-index: 5;
+
+    transform:
+        translate(-50%, -50%) rotate(4deg);
+
+    padding: 32px 25px 25px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(145deg,
+            rgba(255, 255, 255, .27),
+            rgba(255, 255, 255, .10));
+
+    border:
+        1px solid rgba(255, 255, 255, .35);
+
+    box-shadow:
+        0 30px 80px rgba(120, 60, 80, .25),
+
+        inset 0 1px 1px rgba(255, 255, 255, .35);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    animation:
+        cardFloat 5s ease-in-out infinite;
+}
+
+
+/* =========================================
+   FLOWER
+========================================= */
+
+.flower-area {
+    width: 85px;
+    height: 85px;
+
+    margin: 0 auto 8px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 65px;
+
+    animation:
+        flowerFloat 3s ease-in-out infinite;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.title {
+    text-align: center;
+
+    color: white;
+
+    font-family:
+        "DM Serif Display",
+        serif;
+
+    font-style: italic;
+
+    font-size: 23px;
+
+    margin-bottom: 7px;
+
+    text-shadow:
+        0 2px 10px rgba(100, 40, 60, .15);
+}
+
+
+.subtitle {
+    text-align: center;
+
+    color:
+        rgba(255, 255, 255, .78);
+
+    font-size: 9px;
+
+    letter-spacing: .4px;
+
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   PIN DOTS
+========================================= */
+
+.pin-dots {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-bottom: 28px;
+}
+
+
+.dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, .32);
+
+    border:
+        1px solid rgba(255, 255, 255, .55);
+
+    transition:
+        all .2s ease;
+}
+
+
+.dot.active {
+    background: white;
+
+    box-shadow:
+        0 0 8px rgba(255, 255, 255, .8);
+
+    transform:
+        scale(1.15);
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+#error {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    top: 243px;
+
+    text-align: center;
+
+    font-size: 8px;
+
+    color: #ffe5eb;
+
+    opacity: 0;
+
+    transition:
+        opacity .2s;
+}
+
+
+/* =========================================
+   KEYPAD
+========================================= */
+
+.keypad {
+    width: 225px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+
+.key {
+    width: 62px;
+    height: 62px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid rgba(255, 255, 255, .22);
+
+    background:
+        rgba(255, 255, 255, .18);
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    box-shadow:
+        0 5px 15px rgba(120, 60, 80, .08),
+
+        inset 0 1px 1px rgba(255, 255, 255, .25);
+
+    transition:
+        transform .12s ease,
+        background .15s ease;
+}
+
+
+.key:hover {
+    background:
+        rgba(255, 255, 255, .3);
+
+    transform:
+        scale(1.05);
+}
+
+
+.key:active {
+    transform:
+        scale(.88);
+}
+
+
+.number {
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+
+.letters {
+    font-size: 5px;
+
+    letter-spacing: 1px;
+
+    margin-top: 3px;
+
+    opacity: .7;
+}
+
+
+.delete {
+    font-size: 17px;
+}
+
+
+/* =========================================
+   BIRTHDAY PAGE
+========================================= */
+
+#birthday {
+    position: absolute;
+
+    inset: auto;
+
+    width: 100%;
+    min-height: 100vh;
+
+    z-index: 50;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+    align-items: center;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 20% 20%,
+            #fbd7e1,
+            transparent 40%),
+
+        radial-gradient(circle at 80% 80%,
+            #e89eb6,
+            transparent 40%),
+
+        linear-gradient(135deg,
+            #d888a4,
+            #efbccb);
+}
+
+
+#birthday.show {
+    display: flex;
+
+    animation:
+        fadeIn 1s ease;
+}
+
+
+/* =========================================
+   FLOWER RAIN - BIRTHDAY
+========================================= */
+
+.flower-rain {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+}
+
+
+.rain-flower {
+    position: absolute;
+
+    top: -60px;
+
+    opacity: .85;
+
+    animation:
+        flowerFall linear forwards;
+}
+
+
+@keyframes flowerFall {
+
+    0% {
+        transform:
+            translateY(-60px) rotate(0deg);
+
+        opacity: 0;
+    }
+
+
+    10% {
+        opacity: .9;
+    }
+
+
+    100% {
+        transform:
+            translateY(110vh) rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================
+   BIRTHDAY CONTENT
+========================================= */
+
+.birthday-content {
+    position: relative;
+    z-index: 5;
+    color: white;
+
+    padding: 30px;
+    padding-bottom: 150px;
+
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+
+    display: block;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+.big-flower {
+    font-size: 80px;
+
+    animation:
+        bigFlowerFloat 2.5s ease-in-out infinite;
+}
+
+
+.birthday-content h1 {
+    font-family:
+        "DM Serif Display",
+        serif;
+
+    font-size: 38px;
+
+    margin: 15px 0;
+
+    text-shadow:
+        0 3px 12px rgba(100, 40, 60, .15);
+}
+
+
+.birthday-content p {
+    margin-top: 15px;
+    margin-bottom: 0px;
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color:
+        rgba(255, 255, 255, .9);
+}
+
+.birthday-intro {
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    margin-bottom: 100px;
+
+}
+
+.long-message {
+    width: 90%;
+
+    max-width: 850px;
+
+    margin: 40px auto;
+
+    text-align: center;
+    color: white;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+
+.long-message h2 {
+    text-align: center;
+
+
+    margin-bottom: 40px;
+}
+
+.long-message p {
+    font-size: 16px;
+
+    line-height: 2;
+
+    text-align: center;
+
+    margin-bottom: 50px;
+
+    color:
+        rgba(255, 255, 255, 0.95);
+}
+
+
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes cardFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translate(-50%, -50%) rotate(4deg) translateY(0);
+    }
+
+
+    50% {
+
+        transform:
+            translate(-50%, -50%) rotate(3deg) translateY(-7px);
+    }
+}
+
+
+@keyframes flowerFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0) rotate(-5deg);
+    }
+
+
+    50% {
+
+        transform:
+            translateY(-6px) rotate(5deg);
+    }
+}
+
+
+@keyframes bigFlowerFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0) rotate(-5deg);
+    }
+
+
+    50% {
+
+        transform:
+            translateY(-12px) rotate(5deg);
+    }
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+    }
+
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .lock-card {
+        width: 275px;
+        min-height: 480px;
+    }
+
+
+    .keypad {
+        width: 215px;
+    }
+
+
+    .key {
+        width: 58px;
+        height: 58px;
+    }
+
+
+    .birthday-content h1 {
+        font-size: 31px;
+    }
+
+}
+
+/* =========================================
+   FLOWER RAIN - PAGE 2
+   ========================================= */
+
+.flower-rain {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+}
+
+.rain-flower {
+    position: absolute;
+
+    top: -50px;
+
+    animation:
+        flowerFall linear forwards;
+}
+
+
+@keyframes flowerFall {
+
+    0% {
+        transform:
+            translateY(-50px) rotate(0deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    100% {
+        transform:
+            translateY(110vh) rotate(360deg);
+
+        opacity: 0;
+    }
+
+}
+
+.side-photo {
+    position: absolute;
+
+    width: 150px;
+    height: 180px;
+
+    border-radius: 15px;
+
+    object-fit: cover;
+
+    z-index: 2;
+
+}
+
+/*FOTO KIRI ATAS */
+.photo1 {
+    right: calc(100% + 50px);
+    top: 100px;
+}
+
+/*FOTO KANAN ATAS */
+.photo2 {
+    left: calc(100% + 50px);
+    top: 250px;
+}
+
+/*FOTO KIRI BAWAH */
+.photo3 {
+    right: calc(100% + 50px);
+    top: 600px;
+}
+
+/*FOTO KANAN BAWAH */
+.photo4 {
+    left: calc(100% + 50px);
+    top: 800px;
+}
+
+/*FOTO KIRI ATAS 2 */
+.photo5 {
+    right: calc(100% + 50px);
+    top: 1100px;
+}
+
+/*FOTO KANAN ATAS 2 */
+.photo6 {
+    left: calc(100% + 50px);
+    top: 1350px;
+}
+
+.bouquet-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px 0;
+
+}
+
+.bouquet {
+    width: 300px;
+    max-width: 80%;
+    height: auto;
+}
+
+.flower-tree-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin: 60px 0;
+}
+
+.flower-tree {
+    width: 550px !important;
+    height: auto !important;
+    max-width: none !important;
+
+    display: block;
+    margin: 50px auto;
+}
+
+/* ================= FLASH TRANSITION ================= */
+#flash {
+    position: fixed;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: opacity 0.6s ease;
+}
+
+#flash.active {
+    animation: flashEffect 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes flashEffect {
+    0% {
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.birthday-paper {
+    width: 85%;
+    max-width: 900px;
+    margin: 50px auto 100px;
+    padding: 60px 40px;
+    box-sizing: border-box;
+    border-radius: 35px;
+    background: rgba(255, 220, 230, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 40px rgba(120, 50, 80, 0.15);
+}
+
+.next-slide-btn {
+    display: block;
+    margin: 35px auto 20px;
+    padding: 14px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.22);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+}
+
+.next-slide-btn:hover {
+    background: rgba(255, 255, 255, 0.45);
+    transform: translateX(-3px);
+}
+
+/* =========================================
+   SLIDE 3 - MEMORIES
+========================================= */
+
+.slide3 {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 7%;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #f8cbd9, #e9a1be);
+    text-align: center;
+}
+
+
+.slide3 h1 {
+    color: white;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.slide3 p {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   gallery foto
+========================================= */
+
+.polaroid-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1050px;
+    margin: 40px auto;
+    align-items: start;
+}
+
+/* =========================================
+   Polaroid frame
+========================================= */
+
+.polaroid {
+    margin: 0 auto;
+    padding: 10px 10px 22px;
+    background: #fffdfb;
+    box-shadow: 0 8px 20px #8f496535;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(-5px);
+}
+
+.polaroid figcaption {
+    color: #a65d79;
+    padding-top: 15px;
+    font-family: cursive;
+    font-size: 15px;
+}
+
+/* =========================================
+   tampilan mobile
+========================================= */
+
+@media (max-width: 700px) {
+    .polaroid-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .polaroid img {
+        height: 160px;
+    }
+}
+
+@keyframes slide3Enter {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ANIMASI FOTO POLAROID */
+
+.polaroid {
+    opacity: 0;
+    animation: polaroidEnter 0.8s ease forwards;
+}
+
+@keyframes polaroidEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg);
+    }
+}
+
+/* =========================================
+   sembunyikan pin saat masuk slide3
+========================================= */
+
+body.memories-open .lock-card {
+    display: none !important;
+}
